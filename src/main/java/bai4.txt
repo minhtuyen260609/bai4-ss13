@@ -1,0 +1,20 @@
+1. So sánh HQL và Native Query
+Tiêu chí	        HQL	                    Native Query
+Ngôn ngữ	        Theo entity (Java)	    Theo SQL (database)
+Phụ thuộc DB	    Không phụ thuộc	          Phụ thuộc
+Tính linh hoạt	    Trung bình	            Cao
+Dễ bảo trì	        Dễ	                    Khó
+Tính portable	    Cao	                    Thấp
+
+2. Tại sao HQL an toàn hơn khi Database thay đổi
+HQL làm việc với tên class và thuộc tính trong Java
+Hibernate tự ánh xạ xuống bảng và cột trong database
+
+Khi thay đổi database (đổi tên bảng, đổi tên cột):
+
+Chỉ cần sửa annotation (@Table, @Column)
+Không cần sửa lại câu query HQL
+
+Ngược lại, Native Query viết trực tiếp theo SQL:
+
+Thay đổi cấu trúc database → phải sửa lại toàn bộ query
